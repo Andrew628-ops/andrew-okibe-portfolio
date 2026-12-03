@@ -1,4 +1,4 @@
-# Andrew Okibe | Web Developer & AI Engineer Portfolio
+# Andrew Okibe | Python Developer & AI Engineer Portfolio
 
 A modern, futuristic, and responsive personal portfolio website for **Andrew Okibe**, a Web Developer and AI Engineer. This portfolio showcases technical skills, projects, services, learning journey, and contact information.
 
@@ -51,6 +51,6 @@ andrew-okibe-portfolio/
 This project is open source and available under the MIT License.
 
 
-**Made with ❤️ by Andrew Okibe | Web Developer & AI Engineer**
+**Made with ❤️ by Andrew Okibe | Python Developer & AI Engineer**
 
 Built with modern web technologies for a professional and futuristic portfolio experience.
