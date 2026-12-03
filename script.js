@@ -4,45 +4,28 @@
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active');
-    });
+function setMobileMenuOpen(isOpen) {
+    navMenu.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
 }
+
+hamburger.addEventListener('click', () => {
+    setMobileMenuOpen(hamburger.getAttribute('aria-expanded') === 'false');
+});
 
 // Close mobile menu when a link is clicked
 const navLinks = document.querySelectorAll('.nav-link');
 navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        hamburger.classList.remove('active');
-    });
-});
-
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offsetTop = target.offsetTop - 80;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
-        }
-    });
+    link.addEventListener('click', () => setMobileMenuOpen(false));
 });
 
 // Active navigation link highlighting
 window.addEventListener('scroll', () => {
     let current = '';
-    const sections = document.querySelectorAll('section');
+    const sections = document.querySelectorAll('section[id]');
 
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
         if (pageYOffset >= sectionTop - 100) {
             current = section.getAttribute('id');
         }
@@ -114,7 +97,7 @@ timelineItems.forEach(item => {
 });
 
 // Scroll reveal animation for sections
-const revealSections = document.querySelectorAll('.projects, .about, .services, .journey, .cta');
+const revealSections = document.querySelectorAll('.about, .services, .journey, .cta');
 const revealObserverOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -100px 0px'
@@ -134,39 +117,6 @@ revealSections.forEach(section => {
     section.style.transform = 'translateY(50px)';
     section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
     revealObserver.observe(section);
-});
-
-// Download CV Button
-const cvBtn = document.querySelector('.cv-btn');
-if (cvBtn) {
-    cvBtn.addEventListener('click', () => {
-        // Create a link element for downloading the CV
-        const link = document.createElement('a');
-        link.href = 'assets/Andrew-Okibe-CV.pdf';
-        link.download = 'Andrew-Okibe-CV.pdf';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        
-        // Show feedback
-        const originalText = cvBtn.textContent;
-        cvBtn.textContent = 'CV Downloaded!';
-        cvBtn.style.background = 'linear-gradient(135deg, #06b6d4, #0891b2)';
-        
-        setTimeout(() => {
-            cvBtn.textContent = originalText;
-            cvBtn.style.background = '';
-        }, 2000);
-    });
-}
-
-// Parallax effect for hero section
-window.addEventListener('scroll', () => {
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        const scrollPosition = window.pageYOffset;
-        hero.style.transform = `translateY(${scrollPosition * 0.5}px)`;
-    }
 });
 
 // Button ripple effect
@@ -320,9 +270,9 @@ if (statsSection) {
 
 // Keyboard navigation support
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        navMenu.classList.remove('active');
-        hamburger.classList.remove('active');
+    if (e.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false);
+        hamburger.focus();
     }
 });
 
